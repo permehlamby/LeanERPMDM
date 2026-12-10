@@ -1,0 +1,88 @@
+import type { CoreCall } from "./reads";
+import { DecimalLiteral } from "./decimal";
+
+export interface MasterResult {
+  entity_id: string;
+  row_version: number;
+  changed_fields: string[];
+}
+interface Envelope<T> {
+  status: "OK";
+  result: T;
+}
+
+/**
+ * Unit conversions (tenant level, write.config): general conversions between two units of one dimension. One idempotency key per submitted form, chosen by the
+ * caller and kept for a retry, so a double click or a lost answer never creates the row twice. The factor is sent as an exact JSON number.
+ */
+export function createUnitConversionWrites(call: CoreCall) {
+  const run = async (command: Parameters<CoreCall>[0], body: unknown, key: string) => (await call<Envelope<MasterResult>>(command, body, key)).result;
+  return {
+    create: (fromUnit: string, toUnit: string, factor: string, key: string) =>
+      run("unit-conversions:create", { fields: { from_unit: fromUnit, to_unit: toUnit, factor: new DecimalLiteral(factor) } }, key),
+    /** Only the factor can change; the pair is the identity of the row. */
+    updateFactor: (id: string, expectedVersion: number, factor: string, key: string) =>
+      run("unit-conversions:update", { id, expected_version: expectedVersion, fields: { factor: new DecimalLiteral(factor) } }, key),
+    deactivate: (id: string, expectedVersion: number, reason: string, key: string) =>
+      run("unit-conversions:deactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+    reactivate: (id: string, expectedVersion: number, reason: string, key: string) =>
+      run("unit-conversions:reactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+  };
+}
+export type UnitConversionWrites = ReturnType<typeof createUnitConversionWrites>;
+
+export type WritableResource = "warehouses" | "warehouse-locations";
+export type MasterFieldsInput = Record<string, string | null>;
+
+/**
+ * The four writes of a master resource whose fields are text (warehouses, warehouse locations; write.config). A row is addressed by `id`. One idempotency key per
+ * submitted form, chosen by the caller. Update sends the row version read just before and only the fields that changed.
+ */
+export function createMasterWrites(call: CoreCall, resource: WritableResource) {
+  const run = async (verb: "create" | "update" | "deactivate" | "reactivate", body: unknown, key: string) =>
+    (await call<Envelope<MasterResult>>(`${resource}:${verb}` as Parameters<CoreCall>[0], body, key)).result;
+  return {
+    create: (fields: MasterFieldsInput, key: string) => run("create", { fields }, key),
+    update: (id: string, expectedVersion: number, fields: MasterFieldsInput, key: string) => run("update", { id, expected_version: expectedVersion, fields }, key),
+    deactivate: (id: string, expectedVersion: number, reason: string, key: string) => run("deactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+    reactivate: (id: string, expectedVersion: number, reason: string, key: string) => run("reactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+  };
+}
+export type MasterWrites = ReturnType<typeof createMasterWrites>;
+
+/** Only the fields that differ from the current row go to the core (it rejects an update that changes nothing). */
+export function changedFields(current: Record<string, string | null | undefined>, next: MasterFieldsInput): MasterFieldsInput {
+  const out: MasterFieldsInput = {};
+  for (const [k, v] of Object.entries(next)) if ((current[k] ?? null) !== v) out[k] = v;
+  return out;
+}
+
+export interface PartnerRelationInput {
+  company_id: string;
+  fields: Record<string, string | boolean | null>;
+}
+
+/**
+ * Partners (write.master). Create sends partner, pii and the relations to companies in one command. Update sends the partner row version read just before and only
+ * the parts that changed: `pii` is omitted when untouched (the app may lack read.pii and then cannot know the current values), and a relation is a patch that creates the
+ * row when it does not exist. One idempotency key per submitted form, chosen by the caller.
+ */
+export function createPartnerWrites(call: CoreCall) {
+  const run = async (verb: "create" | "update" | "deactivate" | "reactivate", body: unknown, key: string) =>
+    (await call<Envelope<MasterResult>>(`business-partners:${verb}` as Parameters<CoreCall>[0], body, key)).result;
+  return {
+    create: (partner: Record<string, string | boolean | null>, pii: MasterFieldsInput, relations: PartnerRelationInput[], key: string) =>
+      run("create", { partner, pii, relations }, key),
+    update: (
+      partnerId: string,
+      expectedVersion: number,
+      partner: Record<string, string | boolean | null>,
+      pii: MasterFieldsInput | null,
+      relations: PartnerRelationInput[],
+      key: string,
+    ) => run("update", { partner_id: partnerId, expected_version: expectedVersion, partner, pii, relations }, key),
+    deactivate: (id: string, expectedVersion: number, reason: string, key: string) => run("deactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+    reactivate: (id: string, expectedVersion: number, reason: string, key: string) => run("reactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+  };
+}
+export type PartnerWrites = ReturnType<typeof createPartnerWrites>;

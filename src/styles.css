@@ -1,0 +1,86 @@
+:root {
+  --blue-green: #67817f;
+  --blue-green-60: #a4b3b2;
+  --blue-green-20: #e1e6e5;
+  --green-grey: #b9c7c2;
+  --anthracite: #1f2023;
+  --ash: #30373b;
+  --grey: #a8a5a1;
+  --grey-20: #f2f2f1;
+  --off-white: #f8f5e7;
+  --danger: #451f23;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-body); color: var(--anthracite); background: #fff; font-size: 14px; line-height: 1.45; }
+h1, h2 { font-family: var(--font-display); font-weight: normal; margin: 0; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin: 0 0 0.5rem; color: var(--ash); }
+
+.top { display: flex; align-items: center; gap: 1.5rem; padding: 0.9rem 2rem; border-bottom: 1px solid var(--blue-green-20); }
+.brand { font-family: var(--font-display); font-size: 1.4rem; }
+.brand i { color: var(--blue-green); font-style: normal; }
+.top .spacer { flex: 1; }
+.nav { display: flex; gap: 0.25rem; padding: 0 2rem; border-bottom: 1px solid var(--blue-green-20); }
+.nav button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0.8rem 1rem; font: inherit; cursor: pointer; color: var(--ash); }
+.nav button[aria-current="true"] { border-bottom-color: var(--blue-green); color: var(--anthracite); font-weight: 700; }
+main { padding: 2rem; max-width: 1280px; }
+.bar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin: 1.25rem 0; }
+.bar label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.78rem; color: var(--ash); }
+.muted { color: var(--grey); }
+.small { font-size: 0.8rem; }
+
+input, select, textarea { font: inherit; padding: 0.45rem 0.55rem; border: 1px solid var(--blue-green-60); border-radius: 2px; background: #fff; color: var(--anthracite); min-width: 0; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--blue-green); outline-offset: 1px; }
+button.primary, button.secondary, button.link { font: inherit; border-radius: 2px; cursor: pointer; }
+button.primary { background: var(--blue-green); color: #fff; border: 1px solid var(--blue-green); padding: 0.5rem 1.1rem; }
+button.secondary { background: #fff; color: var(--anthracite); border: 1px solid var(--blue-green); padding: 0.5rem 1.1rem; }
+button.link { background: none; border: 0; color: var(--blue-green); padding: 0; text-decoration: underline; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ash); padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--blue-green); }
+td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--blue-green-20); vertical-align: top; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--grey-20); }
+td input, td select { width: 100%; }
+
+.notice { border-left: 3px solid var(--blue-green); padding: 0.6rem 0.9rem; margin: 1rem 0; background: var(--blue-green-20); }
+.notice.bad { border-left-color: var(--danger); background: var(--off-white); }
+.notice ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+.split { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; align-items: start; }
+.list button.item { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--blue-green-20); padding: 0.6rem 0.3rem; font: inherit; cursor: pointer; }
+.list button.item[aria-current="true"] { background: var(--blue-green-20); }
+.tabs { display: inline-flex; border: 1px solid var(--blue-green); border-radius: 2px; }
+.tabs button { background: #fff; border: 0; padding: 0.4rem 0.9rem; font: inherit; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--blue-green); color: #fff; }
+.login { max-width: 360px; margin: 12vh auto; padding: 0 1rem; display: grid; gap: 1rem; }
+.login label { display: grid; gap: 0.25rem; font-size: 0.8rem; }
+.picker { position: relative; }
+.picker ul { position: absolute; z-index: 10; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none; background: #fff; border: 1px solid var(--blue-green-60); max-height: 260px; overflow: auto; }
+.picker li { padding: 0.4rem 0.6rem; cursor: pointer; }
+.picker li[role="option"]:hover { background: var(--blue-green-20); }
+.picker li.muted { cursor: default; }
+.balance.ok { color: var(--blue-green); }
+.balance.off { color: var(--danger); font-weight: 700; }
+
+/* Kassekladde: use the width, tighter frames and gaps, larger input fields on the lines. */
+main:has(.journal) { max-width: none; padding: 1rem 1.25rem; }
+.journal .split { grid-template-columns: 210px minmax(0, 1fr); gap: 1rem; margin-top: 0.75rem !important; }
+.journal .bar { gap: 0.6rem; margin: 0.6rem 0; }
+.journal .bar label { gap: 0.15rem; }
+.journal .notice { padding: 0.4rem 0.7rem; margin: 0.6rem 0; }
+.journal p { margin: 0.4rem 0; }
+.lines-wrap { overflow-x: auto; }
+.lines { min-width: 100%; }
+.lines th { padding: 0.35rem 0.3rem; }
+.lines td { padding: 0.2rem 0.3rem; }
+.lines td input, .lines td select { padding: 0.4rem 0.5rem; font-size: 1rem; min-height: 2.15rem; }
+.lines td input[type="date"] { min-width: 9.5rem; }
+.lines td select { min-width: 9rem; }
+.lines td input:not([type]), .lines td input[type="text"] { min-width: 12rem; }
+.lines td input.num { min-width: 7.5rem; }
+.lines td .picker input { min-width: 13rem; }
