@@ -10,6 +10,7 @@ import { UnitConversions } from "../screens/UnitConversions";
 import { Warehouses } from "../screens/Warehouses";
 import { Locations } from "../screens/Locations";
 import { Items } from "../screens/Items";
+import { PaymentTerms } from "../screens/PaymentTerms";
 import { ItemGroups } from "../screens/ItemGroups";
 
 export function App() {
@@ -111,10 +112,11 @@ function Shell() {
         {tab === "units" && <Units />}
         {tab === "unit-conversions" && <UnitConversions />}
         {tab === "items" && <Items />}
+        {tab === "payment-terms" && <PaymentTerms />}
         {tab === "item-groups" && <ItemGroups />}
         {tab === "warehouses" && <Warehouses />}
         {tab === "warehouse-locations" && <Locations />}
-        {tab !== "partners" && tab !== "items" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
+        {tab !== "partners" && tab !== "items" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
       </main>
     </>
   );

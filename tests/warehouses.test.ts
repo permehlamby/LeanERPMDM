@@ -22,9 +22,9 @@ describe("warehouse and location writes", () => {
       expect(spec.paths[`/v1/${c}`].post["x-permission"], c).toBe("read.config");
     }
   });
-  it("the writes of the app are exactly the six resources", () => {
+  it("the writes of the app are exactly the seven resources", () => {
     const resources = new Set([...WRITE_COMMANDS].map((c) => c.split(":")[0]));
-    expect([...resources].sort()).toEqual(["business-partners", "item-groups", "items", "unit-conversions", "warehouse-locations", "warehouses"]);
+    expect([...resources].sort()).toEqual(["business-partners", "item-groups", "items", "payment-terms", "unit-conversions", "warehouse-locations", "warehouses"]);
   });
 });
 
@@ -95,7 +95,7 @@ describe("what goes to the core", () => {
   it("a write without a key, and a command outside the allowlist, never leaves the app", async () => {
     const { call, seen } = capture();
     await expect(call("warehouses:create", { fields: {} })).rejects.toThrow(/idempotency/i);
-    await expect(call("payment-terms:create" as never, {}, "k")).rejects.toThrow(/not allowed/i);
+    await expect(call("tax-classes:create" as never, {}, "k")).rejects.toThrow(/not allowed/i);
     await expect(call("warehouse-locations:delete" as never, {}, "k")).rejects.toThrow(/not allowed/i);
     expect(seen).toEqual([]);
   });

@@ -73,7 +73,7 @@ describe("what goes to the core", () => {
   it("refuses a write without an idempotency key and any command outside the allowlist", async () => {
     const { call } = capture();
     await expect(call("unit-conversions:create", { fields: {} })).rejects.toThrow(/idempotency/i);
-    await expect(call("payment-terms:create" as never, {}, "k")).rejects.toThrow(/not allowed/i);
-    await expect(call("payment-terms:update" as never, {}, "k")).rejects.toThrow(/not allowed/i);
+    await expect(call("tax-classes:create" as never, {}, "k")).rejects.toThrow(/not allowed/i);
+    await expect(call("tax-classes:update" as never, {}, "k")).rejects.toThrow(/not allowed/i);
   });
 });

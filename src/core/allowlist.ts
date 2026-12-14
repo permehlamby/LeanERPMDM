@@ -47,6 +47,11 @@ export const WRITE_COMMANDS = [
   "item-groups:update",
   "item-groups:deactivate",
   "item-groups:reactivate",
+  // Payment terms (write.config).
+  "payment-terms:create",
+  "payment-terms:update",
+  "payment-terms:deactivate",
+  "payment-terms:reactivate",
   // Partners are write.master.
   "business-partners:create",
   "business-partners:update",

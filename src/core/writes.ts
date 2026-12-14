@@ -1,5 +1,5 @@
 import type { CoreCall } from "./reads";
-import { DecimalLiteral } from "./decimal";
+import { DecimalLiteral, trimDecimal } from "./decimal";
 
 export interface MasterResult {
   entity_id: string;
@@ -95,3 +95,24 @@ function sameValue(a: unknown, b: MasterFieldValue): boolean {
   if (typeof b === "number" || typeof a === "number") return Number(a) === Number(b) && String(a).trim() !== "" && String(b).trim() !== "";
   return false;
 }
+
+/**
+ * Payment terms (tenant level, write.config). The core addresses a row by `payment_terms_id` on update and by `id` on deactivate and reactivate. The discount percentage
+ * goes as an exact JSON number (at most 10 decimals); days are whole numbers.
+ */
+export function createPaymentTermWrites(call: CoreCall) {
+  const run = async (verb: "create" | "update" | "deactivate" | "reactivate", body: unknown, key: string) =>
+    (await call<Envelope<MasterResult>>(`payment-terms:${verb}` as Parameters<CoreCall>[0], body, key)).result;
+  const wire = (fields: MasterFieldsInput) => {
+    const out: Record<string, unknown> = { ...fields };
+    if (typeof fields.discount_pct === "number") out.discount_pct = new DecimalLiteral(trimDecimal(fields.discount_pct.toFixed(10)));
+    return out;
+  };
+  return {
+    create: (fields: MasterFieldsInput, key: string) => run("create", { fields: wire(fields) }, key),
+    update: (id: string, expectedVersion: number, fields: MasterFieldsInput, key: string) => run("update", { payment_terms_id: id, expected_version: expectedVersion, fields: wire(fields) }, key),
+    deactivate: (id: string, expectedVersion: number, reason: string, key: string) => run("deactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+    reactivate: (id: string, expectedVersion: number, reason: string, key: string) => run("reactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+  };
+}
+export type PaymentTermWrites = ReturnType<typeof createPaymentTermWrites>;
