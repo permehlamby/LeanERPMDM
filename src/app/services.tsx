@@ -13,6 +13,8 @@ export interface Services {
   locationWrites: MasterWrites;
   itemWrites: MasterWrites;
   itemGroupWrites: MasterWrites;
+  itemCompanyWrites: MasterWrites;
+  itemWarehouseWrites: MasterWrites;
   paymentTermWrites: PaymentTermWrites;
   itemConversionWrites: ItemConversionWrites;
   partnerWrites: PartnerWrites;
@@ -39,7 +41,7 @@ export function ServicesProvider({ userEmail, accessToken, children }: { userEma
         return data.session.access_token;
       },
     }) as CoreCall;
-    return { call, reads: createReads(call), unitConversionWrites: createUnitConversionWrites(call), warehouseWrites: createMasterWrites(call, "warehouses"), locationWrites: createMasterWrites(call, "warehouse-locations"), itemWrites: createMasterWrites(call, "items"), itemGroupWrites: createMasterWrites(call, "item-groups"), paymentTermWrites: createPaymentTermWrites(call), itemConversionWrites: createItemConversionWrites(call), partnerWrites: createPartnerWrites(call), permissions: claimsOf(accessToken).permissions, userEmail };
+    return { call, reads: createReads(call), unitConversionWrites: createUnitConversionWrites(call), warehouseWrites: createMasterWrites(call, "warehouses"), locationWrites: createMasterWrites(call, "warehouse-locations"), itemWrites: createMasterWrites(call, "items"), itemGroupWrites: createMasterWrites(call, "item-groups"), itemCompanyWrites: createMasterWrites(call, "item-companies"), itemWarehouseWrites: createMasterWrites(call, "item-warehouses"), paymentTermWrites: createPaymentTermWrites(call), itemConversionWrites: createItemConversionWrites(call), partnerWrites: createPartnerWrites(call), permissions: claimsOf(accessToken).permissions, userEmail };
   }, [userEmail, accessToken]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

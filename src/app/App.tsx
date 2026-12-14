@@ -11,6 +11,8 @@ import { Warehouses } from "../screens/Warehouses";
 import { Locations } from "../screens/Locations";
 import { Items } from "../screens/Items";
 import { ItemConversions } from "../screens/ItemConversions";
+import { ItemCompanies } from "../screens/ItemCompanies";
+import { ItemWarehouses } from "../screens/ItemWarehouses";
 import { PaymentTerms } from "../screens/PaymentTerms";
 import { ItemGroups } from "../screens/ItemGroups";
 
@@ -84,6 +86,8 @@ function Login() {
 const TABS = [
   ["partners", "Partnere"],
   ["items", "Varer"],
+  ["item-companies", "Vare pr. selskab"],
+  ["item-warehouses", "Vare pr. lager"],
   ["item-groups", "Varegrupper"],
   ["warehouses", "Lagre"],
   ["warehouse-locations", "Lagerlokationer"],
@@ -114,12 +118,14 @@ function Shell() {
         {tab === "units" && <Units />}
         {tab === "unit-conversions" && <UnitConversions />}
         {tab === "items" && <Items />}
+        {tab === "item-companies" && <ItemCompanies />}
+        {tab === "item-warehouses" && <ItemWarehouses />}
         {tab === "item-unit-conversions" && <ItemConversions />}
         {tab === "payment-terms" && <PaymentTerms />}
         {tab === "item-groups" && <ItemGroups />}
         {tab === "warehouses" && <Warehouses />}
         {tab === "warehouse-locations" && <Locations />}
-        {tab !== "partners" && tab !== "items" && tab !== "item-unit-conversions" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
+        {tab !== "partners" && tab !== "items" && tab !== "item-companies" && tab !== "item-warehouses" && tab !== "item-unit-conversions" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
       </main>
     </>
   );

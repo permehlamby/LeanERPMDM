@@ -12,7 +12,7 @@ interface Envelope<T> {
 }
 
 /** Master resources that have both :list and :get in the contract. Rows are untyped JSON there, so screens read them generically. */
-export const MASTER_RESOURCES = ["items", "item-groups", "warehouses", "warehouse-locations", "payment-terms", "unit-conversions", "item-unit-conversions"] as const;
+export const MASTER_RESOURCES = ["items", "item-groups", "warehouses", "warehouse-locations", "payment-terms", "unit-conversions", "item-unit-conversions", "item-companies", "item-warehouses"] as const;
 export type MasterResource = (typeof MASTER_RESOURCES)[number];
 
 /** The read side of the app: one typed function per allowed read command. Reads never change the core. */

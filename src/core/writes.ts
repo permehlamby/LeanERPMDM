@@ -31,7 +31,7 @@ export function createUnitConversionWrites(call: CoreCall) {
 }
 export type UnitConversionWrites = ReturnType<typeof createUnitConversionWrites>;
 
-export type WritableResource = "warehouses" | "warehouse-locations" | "items" | "item-groups";
+export type WritableResource = "warehouses" | "warehouse-locations" | "items" | "item-groups" | "item-companies" | "item-warehouses";
 export type MasterFieldValue = string | number | boolean | null;
 export type MasterFieldsInput = Record<string, MasterFieldValue>;
 

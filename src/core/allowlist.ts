@@ -18,6 +18,10 @@ export const READ_COMMANDS = [
   "tax-classes:list",
   "item-unit-conversions:list",
   "item-unit-conversions:get",
+  "item-companies:list",
+  "item-companies:get",
+  "item-warehouses:list",
+  "item-warehouses:get",
   "unit-conversions:list",
   "unit-conversions:get",
   // Context for the forms: the companies a warehouse belongs to, and the cost centres, profit centres and business units it can default to (read.config).
@@ -49,6 +53,15 @@ export const WRITE_COMMANDS = [
   "item-groups:update",
   "item-groups:deactivate",
   "item-groups:reactivate",
+  // Item per company and item per warehouse (write.config).
+  "item-companies:create",
+  "item-companies:update",
+  "item-companies:deactivate",
+  "item-companies:reactivate",
+  "item-warehouses:create",
+  "item-warehouses:update",
+  "item-warehouses:deactivate",
+  "item-warehouses:reactivate",
   // Item-specific unit conversions (write.config).
   "item-unit-conversions:create",
   "item-unit-conversions:update",
