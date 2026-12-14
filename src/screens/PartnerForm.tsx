@@ -85,7 +85,7 @@ function Inner({ editing, initial, onCancel, onSaved }: { editing: PartnerEditin
       let piiChanges: Record<string, string | null> | null = null;
       if (canPii && chPii?.ok) {
         const c = changedFields((row.pii ?? {}) as Record<string, string | null | undefined>, chPii.fields);
-        if (Object.keys(c).length > 0) piiChanges = c;
+        if (Object.keys(c).length > 0) piiChanges = c as Record<string, string | null>;
       }
       const current = (row.relations ?? []) as CurrentRelation[];
       const rc = relationChanges(rels, current);

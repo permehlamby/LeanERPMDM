@@ -11,6 +11,8 @@ export interface Services {
   unitConversionWrites: UnitConversionWrites;
   warehouseWrites: MasterWrites;
   locationWrites: MasterWrites;
+  itemWrites: MasterWrites;
+  itemGroupWrites: MasterWrites;
   partnerWrites: PartnerWrites;
   /** Permissions in the token of the signed-in user (read from the token; the core decides on every call). */
   permissions: string[];
@@ -35,7 +37,7 @@ export function ServicesProvider({ userEmail, accessToken, children }: { userEma
         return data.session.access_token;
       },
     }) as CoreCall;
-    return { call, reads: createReads(call), unitConversionWrites: createUnitConversionWrites(call), warehouseWrites: createMasterWrites(call, "warehouses"), locationWrites: createMasterWrites(call, "warehouse-locations"), partnerWrites: createPartnerWrites(call), permissions: claimsOf(accessToken).permissions, userEmail };
+    return { call, reads: createReads(call), unitConversionWrites: createUnitConversionWrites(call), warehouseWrites: createMasterWrites(call, "warehouses"), locationWrites: createMasterWrites(call, "warehouse-locations"), itemWrites: createMasterWrites(call, "items"), itemGroupWrites: createMasterWrites(call, "item-groups"), partnerWrites: createPartnerWrites(call), permissions: claimsOf(accessToken).permissions, userEmail };
   }, [userEmail, accessToken]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

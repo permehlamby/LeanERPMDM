@@ -9,6 +9,8 @@ import { Units } from "../screens/Units";
 import { UnitConversions } from "../screens/UnitConversions";
 import { Warehouses } from "../screens/Warehouses";
 import { Locations } from "../screens/Locations";
+import { Items } from "../screens/Items";
+import { ItemGroups } from "../screens/ItemGroups";
 
 export function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -108,9 +110,11 @@ function Shell() {
         {tab === "partners" && <Partners />}
         {tab === "units" && <Units />}
         {tab === "unit-conversions" && <UnitConversions />}
+        {tab === "items" && <Items />}
+        {tab === "item-groups" && <ItemGroups />}
         {tab === "warehouses" && <Warehouses />}
         {tab === "warehouse-locations" && <Locations />}
-        {tab !== "partners" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
+        {tab !== "partners" && tab !== "items" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
       </main>
     </>
   );

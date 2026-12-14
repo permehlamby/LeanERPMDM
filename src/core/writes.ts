@@ -31,8 +31,9 @@ export function createUnitConversionWrites(call: CoreCall) {
 }
 export type UnitConversionWrites = ReturnType<typeof createUnitConversionWrites>;
 
-export type WritableResource = "warehouses" | "warehouse-locations";
-export type MasterFieldsInput = Record<string, string | null>;
+export type WritableResource = "warehouses" | "warehouse-locations" | "items" | "item-groups";
+export type MasterFieldValue = string | number | boolean | null;
+export type MasterFieldsInput = Record<string, MasterFieldValue>;
 
 /**
  * The four writes of a master resource whose fields are text (warehouses, warehouse locations; write.config). A row is addressed by `id`. One idempotency key per
@@ -51,9 +52,9 @@ export function createMasterWrites(call: CoreCall, resource: WritableResource) {
 export type MasterWrites = ReturnType<typeof createMasterWrites>;
 
 /** Only the fields that differ from the current row go to the core (it rejects an update that changes nothing). */
-export function changedFields(current: Record<string, string | null | undefined>, next: MasterFieldsInput): MasterFieldsInput {
+export function changedFields(current: Record<string, unknown>, next: MasterFieldsInput): MasterFieldsInput {
   const out: MasterFieldsInput = {};
-  for (const [k, v] of Object.entries(next)) if ((current[k] ?? null) !== v) out[k] = v;
+  for (const [k, v] of Object.entries(next)) if (!sameValue(current[k] ?? null, v)) out[k] = v;
   return out;
 }
 
@@ -86,3 +87,11 @@ export function createPartnerWrites(call: CoreCall) {
   };
 }
 export type PartnerWrites = ReturnType<typeof createPartnerWrites>;
+
+/** Equal as the core stores them: a number the core returns as 2 equals the amount "2.000" typed in a form. */
+function sameValue(a: unknown, b: MasterFieldValue): boolean {
+  if (a === b) return true;
+  if (a === null || b === null) return false;
+  if (typeof b === "number" || typeof a === "number") return Number(a) === Number(b) && String(a).trim() !== "" && String(b).trim() !== "";
+  return false;
+}

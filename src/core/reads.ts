@@ -41,6 +41,7 @@ export function createReads(call: CoreCall) {
     companies: () => allPages<unknown>((cursor) => read<S["MasterRowList"]>("companies:list", { include_inactive: false, limit: 500, cursor })),
     dimensionTypes: () => allPages<unknown>((cursor) => read<S["MasterRowList"]>("dimension-types:list", { include_inactive: false, limit: 500, cursor })),
     dimensionValues: () => allPages<unknown>((cursor) => read<S["MasterRowList"]>("dimension-values:list", { include_inactive: false, limit: 500, cursor })),
+    taxClasses: () => allPages<unknown>((cursor) => read<S["MasterRowList"]>("tax-classes:list", { include_inactive: false, limit: 500, cursor })),
     units: () => allPages<unknown>((cursor) => read<S["MasterRowList"]>("units:list", { include_inactive: true, limit: 500, cursor })),
 
     /** Partners. Personal data is requested only when the token carries read.pii; the core decides either way. */
