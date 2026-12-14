@@ -16,6 +16,8 @@ export const READ_COMMANDS = [
   "payment-terms:get",
   "units:list",
   "tax-classes:list",
+  "item-unit-conversions:list",
+  "item-unit-conversions:get",
   "unit-conversions:list",
   "unit-conversions:get",
   // Context for the forms: the companies a warehouse belongs to, and the cost centres, profit centres and business units it can default to (read.config).
@@ -47,6 +49,11 @@ export const WRITE_COMMANDS = [
   "item-groups:update",
   "item-groups:deactivate",
   "item-groups:reactivate",
+  // Item-specific unit conversions (write.config).
+  "item-unit-conversions:create",
+  "item-unit-conversions:update",
+  "item-unit-conversions:deactivate",
+  "item-unit-conversions:reactivate",
   // Payment terms (write.config).
   "payment-terms:create",
   "payment-terms:update",

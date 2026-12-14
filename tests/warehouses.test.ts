@@ -22,9 +22,9 @@ describe("warehouse and location writes", () => {
       expect(spec.paths[`/v1/${c}`].post["x-permission"], c).toBe("read.config");
     }
   });
-  it("the writes of the app are exactly the seven resources", () => {
+  it("the writes of the app are exactly the eight resources", () => {
     const resources = new Set([...WRITE_COMMANDS].map((c) => c.split(":")[0]));
-    expect([...resources].sort()).toEqual(["business-partners", "item-groups", "items", "payment-terms", "unit-conversions", "warehouse-locations", "warehouses"]);
+    expect([...resources].sort()).toEqual(["business-partners", "item-groups", "item-unit-conversions", "items", "payment-terms", "unit-conversions", "warehouse-locations", "warehouses"]);
   });
 });
 

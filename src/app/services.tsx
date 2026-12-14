@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { createCoreClient } from "../core/client";
 import { createReads, type CoreCall, type Reads } from "../core/reads";
-import { createMasterWrites, createPartnerWrites, createPaymentTermWrites, createUnitConversionWrites, type MasterWrites, type PaymentTermWrites, type PartnerWrites, type UnitConversionWrites } from "../core/writes";
+import { createMasterWrites, createPartnerWrites, createItemConversionWrites, createPaymentTermWrites, createUnitConversionWrites, type ItemConversionWrites, type MasterWrites, type PaymentTermWrites, type PartnerWrites, type UnitConversionWrites } from "../core/writes";
 import { claimsOf } from "../core/token";
 import { supabase } from "../supabase";
 
@@ -14,6 +14,7 @@ export interface Services {
   itemWrites: MasterWrites;
   itemGroupWrites: MasterWrites;
   paymentTermWrites: PaymentTermWrites;
+  itemConversionWrites: ItemConversionWrites;
   partnerWrites: PartnerWrites;
   /** Permissions in the token of the signed-in user (read from the token; the core decides on every call). */
   permissions: string[];
@@ -38,7 +39,7 @@ export function ServicesProvider({ userEmail, accessToken, children }: { userEma
         return data.session.access_token;
       },
     }) as CoreCall;
-    return { call, reads: createReads(call), unitConversionWrites: createUnitConversionWrites(call), warehouseWrites: createMasterWrites(call, "warehouses"), locationWrites: createMasterWrites(call, "warehouse-locations"), itemWrites: createMasterWrites(call, "items"), itemGroupWrites: createMasterWrites(call, "item-groups"), paymentTermWrites: createPaymentTermWrites(call), partnerWrites: createPartnerWrites(call), permissions: claimsOf(accessToken).permissions, userEmail };
+    return { call, reads: createReads(call), unitConversionWrites: createUnitConversionWrites(call), warehouseWrites: createMasterWrites(call, "warehouses"), locationWrites: createMasterWrites(call, "warehouse-locations"), itemWrites: createMasterWrites(call, "items"), itemGroupWrites: createMasterWrites(call, "item-groups"), paymentTermWrites: createPaymentTermWrites(call), itemConversionWrites: createItemConversionWrites(call), partnerWrites: createPartnerWrites(call), permissions: claimsOf(accessToken).permissions, userEmail };
   }, [userEmail, accessToken]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

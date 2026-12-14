@@ -116,3 +116,22 @@ export function createPaymentTermWrites(call: CoreCall) {
   };
 }
 export type PaymentTermWrites = ReturnType<typeof createPaymentTermWrites>;
+
+/**
+ * Item-specific unit conversions (write.config): one unit of the item (a pallet, a carton) in base units, overriding any general conversion. The pair item and unit is the identity of
+ * the row, so only the factor can change. The factor is an exact JSON number, like the general conversions.
+ */
+export function createItemConversionWrites(call: CoreCall) {
+  const run = async (command: Parameters<CoreCall>[0], body: unknown, key: string) => (await call<Envelope<MasterResult>>(command, body, key)).result;
+  return {
+    create: (itemId: string, unitCode: string, factor: string, key: string) =>
+      run("item-unit-conversions:create", { fields: { item_id: itemId, unit_code: unitCode, factor_to_base: new DecimalLiteral(factor) } }, key),
+    updateFactor: (id: string, expectedVersion: number, factor: string, key: string) =>
+      run("item-unit-conversions:update", { id, expected_version: expectedVersion, fields: { factor_to_base: new DecimalLiteral(factor) } }, key),
+    deactivate: (id: string, expectedVersion: number, reason: string, key: string) =>
+      run("item-unit-conversions:deactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+    reactivate: (id: string, expectedVersion: number, reason: string, key: string) =>
+      run("item-unit-conversions:reactivate", { id, expected_version: expectedVersion, reason_code: reason }, key),
+  };
+}
+export type ItemConversionWrites = ReturnType<typeof createItemConversionWrites>;

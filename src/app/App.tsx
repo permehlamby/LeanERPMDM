@@ -10,6 +10,7 @@ import { UnitConversions } from "../screens/UnitConversions";
 import { Warehouses } from "../screens/Warehouses";
 import { Locations } from "../screens/Locations";
 import { Items } from "../screens/Items";
+import { ItemConversions } from "../screens/ItemConversions";
 import { PaymentTerms } from "../screens/PaymentTerms";
 import { ItemGroups } from "../screens/ItemGroups";
 
@@ -88,6 +89,7 @@ const TABS = [
   ["warehouse-locations", "Lagerlokationer"],
   ["payment-terms", "Betalingsbetingelser"],
   ["unit-conversions", "Enhedsomregninger"],
+  ["item-unit-conversions", "Vare-enhedsomregninger"],
   ["units", "Enheder"],
 ] as const;
 type Tab = (typeof TABS)[number][0];
@@ -112,11 +114,12 @@ function Shell() {
         {tab === "units" && <Units />}
         {tab === "unit-conversions" && <UnitConversions />}
         {tab === "items" && <Items />}
+        {tab === "item-unit-conversions" && <ItemConversions />}
         {tab === "payment-terms" && <PaymentTerms />}
         {tab === "item-groups" && <ItemGroups />}
         {tab === "warehouses" && <Warehouses />}
         {tab === "warehouse-locations" && <Locations />}
-        {tab !== "partners" && tab !== "items" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
+        {tab !== "partners" && tab !== "items" && tab !== "item-unit-conversions" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
       </main>
     </>
   );
