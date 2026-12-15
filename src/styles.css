@@ -11,19 +11,35 @@
   --danger: #451f23;
   --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --font-body: Arial, Helvetica, sans-serif;
+  /* The theme variables (see "Themes" at the end of this file). Neutral is the look of the app before themes existed. */
+  --page-bg: #fff;
+  --surface: #fff;
+  --radius: 2px;
+  --header-bg: transparent;
+  --header-fg: inherit;
+  --header-muted: var(--grey);
+  --header-border: var(--blue-green-20);
+  --shadow: none;
+  --heading-weight: normal;
+  --th-bg: transparent;
+  --th-transform: uppercase;
+  --cell-pad-y: 0.45rem;
+  --base-size: 14px;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: var(--font-body); color: var(--anthracite); background: #fff; font-size: 14px; line-height: 1.45; }
-h1, h2 { font-family: var(--font-display); font-weight: normal; margin: 0; }
+body { margin: 0; font-family: var(--font-body); color: var(--anthracite); background: var(--page-bg); font-size: var(--base-size); line-height: 1.45; }
+h1, h2 { font-family: var(--font-display); font-weight: var(--heading-weight); margin: 0; }
 h1 { font-size: 1.9rem; }
 h2 { font-size: 1.35rem; }
 h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; margin: 0 0 0.5rem; color: var(--ash); }
 
-.top { display: flex; align-items: center; gap: 1.5rem; padding: 0.9rem 2rem; border-bottom: 1px solid var(--blue-green-20); }
+.top { display: flex; align-items: center; gap: 1.5rem; padding: 0.9rem 2rem; border-bottom: 1px solid var(--header-border); background: var(--header-bg); color: var(--header-fg); box-shadow: var(--shadow); }
+.top .muted { color: var(--header-muted); }
 .brand { font-family: var(--font-display); font-size: 1.4rem; }
 .brand i { color: var(--blue-green); font-style: normal; }
 .top .spacer { flex: 1; }
-.nav { display: flex; gap: 0.25rem; padding: 0 2rem; border-bottom: 1px solid var(--blue-green-20); }
+.nav { display: flex; gap: 0.25rem; padding: 0 2rem; border-bottom: 1px solid var(--blue-green-20); background: var(--surface); }
+.nav-group { display: none; }
 .nav button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 0.8rem 1rem; font: inherit; cursor: pointer; color: var(--ash); }
 .nav button[aria-current="true"] { border-bottom-color: var(--blue-green); color: var(--anthracite); font-weight: 700; }
 main { padding: 2rem; max-width: 1280px; }
@@ -32,7 +48,7 @@ main { padding: 2rem; max-width: 1280px; }
 .muted { color: var(--grey); }
 .small { font-size: 0.8rem; }
 
-input, select, textarea { font: inherit; padding: 0.45rem 0.55rem; border: 1px solid var(--blue-green-60); border-radius: 2px; background: #fff; color: var(--anthracite); min-width: 0; }
+input, select, textarea { font: inherit; padding: 0.45rem 0.55rem; border: 1px solid var(--blue-green-60); border-radius: var(--radius); background: var(--surface); color: var(--anthracite); min-width: 0; }
 input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--blue-green); outline-offset: 1px; }
 button.primary, button.secondary, button.link { font: inherit; border-radius: 2px; cursor: pointer; }
 button.primary { background: var(--blue-green); color: #fff; border: 1px solid var(--blue-green); padding: 0.5rem 1.1rem; }
@@ -41,8 +57,8 @@ button.link { background: none; border: 0; color: var(--blue-green); padding: 0;
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 table { border-collapse: collapse; width: 100%; }
-th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ash); padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--blue-green); }
-td { padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--blue-green-20); vertical-align: top; }
+th { text-align: left; background: var(--th-bg); font-size: 0.75rem; text-transform: var(--th-transform); letter-spacing: 0.05em; color: var(--ash); padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--blue-green); }
+td { padding: var(--cell-pad-y) 0.6rem; border-bottom: 1px solid var(--blue-green-20); vertical-align: top; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.click { cursor: pointer; }
 tr.click:hover td { background: var(--grey-20); }
@@ -84,3 +100,85 @@ main:has(.journal) { max-width: none; padding: 1rem 1.25rem; }
 .lines td input:not([type]), .lines td input[type="text"] { min-width: 12rem; }
 .lines td input.num { min-width: 7.5rem; }
 .lines td .picker input { min-width: 13rem; }
+
+/* ---------------------------------------------------------------------------------------------------------------------------------
+   Themes. The user picks one in the header (src/app/theme.ts sets data-theme on <html>). A theme only changes variables and a few rules.
+   "fiori" and "fo" are inspired looks (colours, density, shape): no logos, icons or licensed fonts of the products are used.
+   --------------------------------------------------------------------------------------------------------------------------------- */
+html[data-theme="fiori"] {
+  --blue-green: #0a6ed1; --blue-green-60: #89919a; --blue-green-20: #e5f0fa; --green-grey: #b3d4f5;
+  --anthracite: #1d2d3e; --ash: #556b82; --grey: #6a7d90; --grey-20: #f0f4f8; --off-white: #fff4f4; --danger: #bb0000;
+  --font-display: "72", "72full", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "72", "72full", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --page-bg: #f5f6f7; --surface: #fff; --radius: 0.5rem;
+  --header-bg: #fff; --header-fg: #1d2d3e; --header-muted: #556b82; --header-border: #d9d9d9; --shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
+  --heading-weight: 400; --th-bg: #f5f6f7; --th-transform: none; --cell-pad-y: 0.55rem; --base-size: 14px;
+}
+html[data-theme="fiori"] h1 { font-size: 1.75rem; }
+html[data-theme="fiori"] .brand { font-weight: 700; color: #0a6ed1; }
+html[data-theme="fiori"] .brand i { color: #0a6ed1; }
+html[data-theme="fiori"] .nav { border-bottom: 1px solid #d9d9d9; }
+html[data-theme="fiori"] .nav button { border-bottom-width: 3px; padding: 0.75rem 1.1rem; }
+html[data-theme="fiori"] .nav button[aria-current="true"] { color: #0a6ed1; border-bottom-color: #0a6ed1; }
+html[data-theme="fiori"] th { font-weight: 600; letter-spacing: 0; font-size: 0.8rem; }
+html[data-theme="fiori"] button.primary { background: #0a6ed1; border-color: #0a6ed1; font-weight: 600; }
+html[data-theme="fiori"] button.primary:hover:not(:disabled) { background: #085caf; }
+html[data-theme="fiori"] button.secondary { border-color: #0a6ed1; color: #0a6ed1; background: #fff; font-weight: 600; }
+html[data-theme="fiori"] .notice { background: #fff; border: 1px solid #d9d9d9; border-left: 4px solid #0a6ed1; border-radius: var(--radius); box-shadow: 0 0 0.125rem rgba(0, 0, 0, 0.1); }
+html[data-theme="fiori"] .notice.bad { border-left-color: #bb0000; background: #fff4f4; }
+html[data-theme="fiori"] main > section { background: #fff; border-radius: 1rem; box-shadow: 0 0 0.125rem rgba(0, 0, 0, 0.12), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1); padding: 1.25rem 1.5rem; }
+html[data-theme="fiori"] .list button.item[aria-current="true"] { background: #e5f0fa; box-shadow: inset 3px 0 0 #0a6ed1; }
+html[data-theme="fiori"] .tabs { border-color: #0a6ed1; }
+html[data-theme="fiori"] .tabs button[aria-pressed="true"] { background: #0a6ed1; }
+
+html[data-theme="fo"] {
+  --blue-green: #0078d4; --blue-green-60: #8a8886; --blue-green-20: #deecf9; --green-grey: #c7e0f4;
+  --anthracite: #323130; --ash: #605e5c; --grey: #797775; --grey-20: #f3f2f1; --off-white: #fde7e9; --danger: #a4262c;
+  --font-display: "Segoe UI", "Segoe UI Web (West European)", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-body: "Segoe UI", "Segoe UI Web (West European)", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --page-bg: #f3f2f1; --surface: #fff; --radius: 2px;
+  --header-bg: #002050; --header-fg: #fff; --header-muted: #c7e0f4; --header-border: #002050; --shadow: none;
+  --heading-weight: 600; --th-bg: #f3f2f1; --th-transform: none; --cell-pad-y: 0.25rem; --base-size: 13px;
+}
+html[data-theme="fo"] h1 { font-size: 1.5rem; }
+html[data-theme="fo"] h2 { font-size: 1.15rem; }
+html[data-theme="fo"] .top { padding: 0.45rem 1.25rem; }
+html[data-theme="fo"] .brand { font-size: 1.1rem; font-weight: 600; }
+html[data-theme="fo"] .brand i { color: #50e6ff; }
+html[data-theme="fo"] .top select { background: #fff; }
+html[data-theme="fo"] .top button.secondary { background: transparent; color: #fff; border-color: #c7e0f4; }
+html[data-theme="fo"] .top button.secondary:hover { background: rgba(255, 255, 255, 0.12); }
+html[data-theme="fo"] .nav { padding: 0 1.25rem; border-bottom: 1px solid #c8c6c4; background: #fff; }
+html[data-theme="fo"] .nav button { padding: 0.55rem 0.9rem; border-bottom-width: 2px; }
+html[data-theme="fo"] .nav button[aria-current="true"] { color: #0078d4; border-bottom-color: #0078d4; }
+html[data-theme="fo"] main { padding: 1rem 1.25rem; }
+html[data-theme="fo"] main > section { background: #fff; border: 1px solid #edebe9; padding: 1rem 1.25rem; }
+html[data-theme="fo"] th { font-weight: 600; letter-spacing: 0; font-size: 0.78rem; border-bottom-color: #c8c6c4; color: #323130; }
+html[data-theme="fo"] td { border-bottom-color: #edebe9; }
+html[data-theme="fo"] input, html[data-theme="fo"] select, html[data-theme="fo"] textarea { padding: 0.3rem 0.45rem; border-color: #8a8886; }
+html[data-theme="fo"] button.primary { background: #0078d4; border-color: #0078d4; padding: 0.35rem 1rem; }
+html[data-theme="fo"] button.primary:hover:not(:disabled) { background: #106ebe; }
+html[data-theme="fo"] button.secondary { border-color: #8a8886; color: #323130; padding: 0.35rem 1rem; }
+html[data-theme="fo"] button.secondary:hover:not(:disabled) { background: #f3f2f1; }
+html[data-theme="fo"] .notice { background: #deecf9; border-left-color: #0078d4; }
+html[data-theme="fo"] .notice.bad { background: #fde7e9; border-left-color: #a4262c; }
+html[data-theme="fo"] .list button.item[aria-current="true"] { background: #deecf9; }
+html[data-theme="fo"] .tabs { border-color: #8a8886; }
+html[data-theme="fo"] .tabs button[aria-pressed="true"] { background: #0078d4; }
+
+/* Layout: sidenavigation i Fiori og F&O */
+html[data-theme="fiori"] .body, html[data-theme="fo"] .body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: start; min-height: calc(100vh - 3.5rem); }
+html[data-theme="fiori"] .nav, html[data-theme="fo"] .nav { flex-direction: column; gap: 0; padding: 0.75rem 0; border-bottom: 0; border-right: 1px solid #d9d9d9; height: 100%; min-height: inherit; }
+html[data-theme="fiori"] .nav button, html[data-theme="fo"] .nav button { text-align: left; border-bottom: 0; border-left: 3px solid transparent; padding: 0.6rem 1.25rem; width: 100%; }
+html[data-theme="fiori"] .nav button[aria-current="true"] { background: #e5f0fa; border-left-color: #0a6ed1; }
+html[data-theme="fo"] .nav button[aria-current="true"] { background: #deecf9; border-left-color: #0078d4; }
+html[data-theme="fiori"] .nav button:hover, html[data-theme="fo"] .nav button:hover { background: #f5f6f7; }
+html[data-theme="fiori"] .nav-group, html[data-theme="fo"] .nav-group { display: block; padding: 0.9rem 1.25rem 0.3rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6a6d70; }
+html[data-theme="fo"] .nav { padding-top: 0.25rem; background: #faf9f8; border-right-color: #c8c6c4; }
+html[data-theme="fo"] .nav button { padding: 0.45rem 1.25rem; }
+@media (max-width: 800px) {
+  html[data-theme="fiori"] .body, html[data-theme="fo"] .body { grid-template-columns: 1fr; }
+  html[data-theme="fiori"] .nav, html[data-theme="fo"] .nav { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #d9d9d9; padding: 0; min-height: 0; }
+  html[data-theme="fiori"] .nav-group, html[data-theme="fo"] .nav-group { display: none; }
+  html[data-theme="fiori"] .nav button, html[data-theme="fo"] .nav button { width: auto; }
+}

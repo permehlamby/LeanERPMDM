@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, supabaseConfigured } from "../supabase";
 import { ServicesProvider, useServices } from "./services";
@@ -9,6 +9,7 @@ import { Units } from "../screens/Units";
 import { UnitConversions } from "../screens/UnitConversions";
 import { Warehouses } from "../screens/Warehouses";
 import { Locations } from "../screens/Locations";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { Items } from "../screens/Items";
 import { ItemConversions } from "../screens/ItemConversions";
 import { ItemCompanies } from "../screens/ItemCompanies";
@@ -98,6 +99,15 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
+/** The headings of the side navigation in the Fiori and F&O looks (hidden in the neutral one). */
+const GROUP_START: Partial<Record<Tab, string>> = {
+  partners: "Partnere",
+  items: "Varer",
+  warehouses: "Lager",
+  "payment-terms": "Øvrigt",
+  "unit-conversions": "Enheder",
+};
+
 function Shell() {
   const { userEmail } = useServices();
   const [tab, setTab] = useState<Tab>("partners");
@@ -107,26 +117,34 @@ function Shell() {
       <header className="top">
         <span className="brand">Stamdata<i>_</i></span>
         <span className="spacer" />
+        <ThemeSwitch />
         <span className="small muted">{userEmail}</span>
         <button className="secondary" onClick={() => supabase.auth.signOut()}>Log ud</button>
       </header>
-      <nav className="nav" aria-label="Hovedmenu">
-        {TABS.map(([k, label]) => <button key={k} aria-current={tab === k} onClick={() => setTab(k)}>{label}</button>)}
-      </nav>
-      <main>
-        {tab === "partners" && <Partners />}
-        {tab === "units" && <Units />}
-        {tab === "unit-conversions" && <UnitConversions />}
-        {tab === "items" && <Items />}
-        {tab === "item-companies" && <ItemCompanies />}
-        {tab === "item-warehouses" && <ItemWarehouses />}
-        {tab === "item-unit-conversions" && <ItemConversions />}
-        {tab === "payment-terms" && <PaymentTerms />}
-        {tab === "item-groups" && <ItemGroups />}
-        {tab === "warehouses" && <Warehouses />}
-        {tab === "warehouse-locations" && <Locations />}
-        {tab !== "partners" && tab !== "items" && tab !== "item-companies" && tab !== "item-warehouses" && tab !== "item-unit-conversions" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
-      </main>
+      <div className="body">
+        <nav className="nav" aria-label="Hovedmenu">
+          {TABS.map(([k, label]) => (
+            <Fragment key={k}>
+              {GROUP_START[k] && <span className="nav-group">{GROUP_START[k]}</span>}
+              <button aria-current={tab === k} onClick={() => setTab(k)}>{label}</button>
+            </Fragment>
+          ))}
+        </nav>
+        <main>
+          {tab === "partners" && <Partners />}
+          {tab === "units" && <Units />}
+          {tab === "unit-conversions" && <UnitConversions />}
+          {tab === "items" && <Items />}
+          {tab === "item-companies" && <ItemCompanies />}
+          {tab === "item-warehouses" && <ItemWarehouses />}
+          {tab === "item-unit-conversions" && <ItemConversions />}
+          {tab === "payment-terms" && <PaymentTerms />}
+          {tab === "item-groups" && <ItemGroups />}
+          {tab === "warehouses" && <Warehouses />}
+          {tab === "warehouse-locations" && <Locations />}
+          {tab !== "partners" && tab !== "items" && tab !== "item-companies" && tab !== "item-warehouses" && tab !== "item-unit-conversions" && tab !== "payment-terms" && tab !== "item-groups" && tab !== "units" && tab !== "unit-conversions" && tab !== "warehouses" && tab !== "warehouse-locations" && <MasterList key={tab} resource={tab} title={title} />}
+        </main>
+      </div>
     </>
   );
 }
